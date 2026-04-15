@@ -8,13 +8,16 @@ import com.sparta.codeshadowing.product.entity.Product;
 import com.sparta.codeshadowing.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
 
+    @Transactional
     public OrderResponse createOrder(OrderRequest request) {
         Product product = findProductById(request.getProductId());
 
@@ -26,7 +29,6 @@ public class OrderService {
 
     public OrderResponse getOrder(Long id) {
         Order order = findOrderById(id);
-
         return new OrderResponse(order);
     }
 
